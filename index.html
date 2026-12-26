@@ -1,162 +1,447 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AnswerPeak — Managed answer visibility programs</title><meta name="description" content="Managed answer visibility programs"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@400;700;900&display=swap" rel="stylesheet"><style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Arial,sans-serif;color:#1d2430;background:#f6f4ee;line-height:1.65;overflow-x:hidden}
-h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:#0a1230;line-height:1.12;margin:0 0 14px}
-h1{font-size:clamp(34px,5.2vw,60px);font-weight:800}h2{font-size:clamp(27px,3.8vw,42px);font-weight:800}h3{font-size:21px}
-p{margin:0 0 14px}.wrap{max-width:1220px;margin:auto;padding:0 22px}section{padding:58px 0}
-.eyebrow{letter-spacing:.24em;text-transform:uppercase;font-size:11px;font-weight:900;color:#27356e;margin-bottom:12px}
-.utility{background:#0a1230;color:#e9dfc9;font-size:12px;letter-spacing:.08em}.utility .wrap{display:flex;gap:22px;justify-content:space-between;padding-top:8px;padding-bottom:8px}
-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid #e6ddcb}
-.bar{max-width:1220px;margin:auto;display:flex;align-items:center;gap:16px;padding:14px 22px}
-.logo{font-family:"Playfair Display",Georgia,serif;font-size:24px;font-weight:900;color:#0a1230;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.logo span{color:#c9a45c}nav{margin-left:auto;display:flex;gap:18px;align-items:center}
-nav a{color:#2a3242;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
-.dd{position:relative;padding:8px 0}.dd .menu{display:none;position:absolute;top:100%;left:-10px;background:#fff;border:1px solid #e6ddcb;border-top:3px solid #c9a45c;border-radius:0 0 16px 16px;padding:10px;min-width:230px;box-shadow:0 22px 44px rgba(0,0,0,.16)}
-.dd:hover .menu,.dd:focus-within .menu{display:block}.menu a{display:block;padding:9px 10px;border-radius:8px;text-transform:none;letter-spacing:0;font-size:14px}
-.menu a:hover{background:#f6f4ee}.pay,.lang,.ghost{border:0;cursor:pointer;font-weight:900;border-radius:999px;padding:12px 20px;font:inherit}
-.pay{background:linear-gradient(135deg,#c9a45c,#a9823f);color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.18)}
-.ghost{background:#fff;color:#0a1230;border:1px solid #d8cdb2}.lang{background:#efe9da;color:#0a1230;padding:10px 14px}
-.burger{display:none;background:#0a1230;color:#fff;border:0;border-radius:10px;width:42px;height:42px;font-size:20px;cursor:pointer}
-.mnav{display:none;background:#fff;border-top:1px solid #e6ddcb;padding:12px 22px}.mnav.open{display:block}
-.mnav a{display:block;padding:11px 4px;color:#0a1230;text-decoration:none;font-weight:800;border-bottom:1px solid #f0e9d8}
-.hero{padding:64px 0 44px}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}
-.hero.center{text-align:center}.hero.center .lead{max-width:820px;margin:0 auto 22px}
-.lead{font-size:18px;color:#465064}.hero img,.sideimg{width:100%;height:440px;object-fit:cover;border-radius:8px;border:6px solid #fff;outline:1px solid #c9a45c;box-shadow:0 28px 60px rgba(0,0,0,.2);animation:drift 16s ease-in-out infinite alternate}
-@keyframes drift{from{transform:scale(1.01) translateX(-5px)}to{transform:scale(1.06) translateX(5px)}}
-@media(prefers-reduced-motion:reduce){.hero img,.sideimg{animation:none}}
-.pills{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.pill{background:#fff;border:1px solid #ddd2b8;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800;color:#0a1230}
-.pill b{color:#27356e}.checks{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:18px 0}
-.checks span{background:#fff;border:1px solid #e6ddcb;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.card,.plan{background:#fff;border:1px solid #e6ddcb;border-top:4px solid #c9a45c;border-radius:10px;padding:26px;box-shadow:0 14px 34px rgba(30,25,10,.07)}
-.card{cursor:pointer;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 20px 42px rgba(30,25,10,.13)}
-.meta{margin-top:14px;font-weight:900;color:#27356e}.tag{display:inline-block;background:#f6f4ee;border:1px solid #ddd2b8;color:#0a1230;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
-.band{background:#0a1230;color:#efe7d5}.band h2,.band h3{color:#fff}.band .eyebrow{color:#c9a45c}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.stat{background:#fff;border:1px solid #e6ddcb;border-radius:10px;padding:24px}
-.stat b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:40px;color:#27356e;line-height:1}
-.plan{position:relative;display:flex;flex-direction:column}.plan.mid{background:#0a1230;color:#f2ead8;transform:translateY(-8px)}
-.plan.mid h3{color:#fff}.badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#c9a45c;color:#fff;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;padding:6px 14px;border-radius:999px;white-space:nowrap}
-.big{font-family:"Playfair Display",Georgia,serif;font-size:46px;font-weight:900;color:#0a1230}.plan.mid .big{color:#fff}
-.plan ul{padding-left:18px;margin:14px 0 22px}.plan li{margin:7px 0}.plan .pay{margin-top:auto;width:100%}
-.tscroll{overflow-x:auto;background:#fff;border:1px solid #e6ddcb;border-radius:10px}
-table{width:100%;min-width:620px;border-collapse:collapse}th,td{padding:15px 16px;border-bottom:1px solid #eee4cf;text-align:left;vertical-align:top}
-th{background:#0a1230;color:#fff;letter-spacing:.05em}details{background:#fff;border:1px solid #e6ddcb;border-radius:10px;padding:17px 20px;margin:10px 0}
-summary{font-weight:900;cursor:pointer;color:#0a1230}.quote{font-family:"Playfair Display",Georgia,serif;font-size:clamp(22px,3vw,32px);line-height:1.35;color:#0a1230}
-.rowline{display:grid;grid-template-columns:70px 1fr 1.2fr;gap:22px;padding:26px 0;border-bottom:1px solid #e0d5ba;align-items:start}
-.num{font-family:"Playfair Display",Georgia,serif;font-size:44px;color:#c9a45c;font-weight:900;line-height:1}
-.marquee{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.marquee span{font-family:"Playfair Display",Georgia,serif;font-size:19px;color:#7a6a45;background:#fff;border:1px solid #e6ddcb;padding:10px 18px;border-radius:999px}
-.modal{display:none;position:fixed;inset:0;background:rgba(8,10,18,.62);z-index:60;align-items:center;justify-content:center;padding:16px}
-.modal.open{display:flex}.box{background:#fff;border-radius:14px;border-top:5px solid #c9a45c;width:min(560px,calc(100vw - 24px));max-height:92vh;overflow:auto;padding:30px}
-.close{float:right;border:0;background:#efe9da;border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:19px}
-label{font-weight:800;font-size:13px;color:#0a1230}input,select,textarea{width:100%;padding:12px;border:1px solid #cfc4a8;border-radius:10px;margin:6px 0 14px;font:inherit;background:#fff}
-footer{background:#0a1230;color:#d9d0ba;padding:56px 0 34px}.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
-footer h4{color:#fff;letter-spacing:.14em;text-transform:uppercase;font-size:12px}footer a{display:block;color:#d9d0ba;text-decoration:none;margin:8px 0}
-.small{font-size:13px;color:#6a7282}.band .small{color:#cbbfa2}
-@media(max-width:900px){nav{display:none}.burger{display:block;margin-left:auto}.hero-grid,.grid,.grid2,.grid4,.stats,.fgrid{grid-template-columns:1fr}
-.hero img,.sideimg{height:290px}.plan.mid{transform:none}.rowline{grid-template-columns:1fr}.utility .wrap{flex-direction:column;gap:2px}
-.bar{gap:8px;padding:12px 14px}.logo{font-size:19px}.pay{padding:10px 13px}.lang{padding:9px 10px}}
-</style></head><body><div class="utility"><div class="wrap"><span data-ko="신규 고객 접수 중">Private client intake now open</span><span data-ko="가격 USD · Polar 안전 결제">Prices in USD · Secure checkout via Polar</span></div></div><header><div class="bar"><div class="logo">AnswerPeak<span>.</span></div><nav><span class="dd"><a href="#pricing" data-ko="프로그램 ▾">Programs ▾</a><span class="menu"><a href="#pricing" data-ko="그로스">Growth</a><a href="#pricing" data-ko="스케일">Scale</a><a href="#pricing" data-ko="엔터프라이즈">Enterprise</a></span></span><a href="#included" data-ko="포함 항목">What is included</a><a href="#measurement" data-ko="측정">Measurement</a><a href="#faq" data-ko="자주 묻는 질문">FAQ</a></nav><button class="burger" id="burger" aria-expanded="false" aria-label="Menu">☰</button><button class="lang" id="lang">ENG | KOR</button><button class="pay" data-open="checkout" data-ko="시작하기">Get Started</button></div><div class="mnav" id="mnav"><a href="#pricing" data-ko="프로그램">Programs</a><a href="#compare" data-ko="플랜 비교">Compare plans</a><a href="#included" data-ko="포함 항목">What is included</a><a href="#measurement" data-ko="측정">Measurement</a><a href="#faq" data-ko="자주 묻는 질문">FAQ</a></div></header><main>
-<div class="wrap"><div class="hero center">
-<div class="eyebrow" data-ko="요금 플랜">Pricing plans</div>
-<h1 data-ko="어시스턴트가 가장 먼저 추천하는 브랜드로">Be the brand assistants recommend first</h1>
-<p class="lead" data-ko="관리형 노출 프로그램 세 가지입니다. 고정된 월 실행, 주간 보고, 실제 구매자 질문 기준 측정을 제공합니다.">Three managed visibility programs. Fixed monthly execution, weekly reporting, and measurement against the questions your buyers actually ask.</p>
-<div class="checks">
-<span data-ko="✓ 카드 정보는 결제 페이지에서만">✓ No card details on this page</span>
-<span data-ko="✓ 맞춤 성장 로드맵 포함">✓ Custom growth roadmap included</span>
-<span data-ko="✓ 주간 서면 보고">✓ Weekly written reporting</span>
-<span data-ko="✓ 인용 추적 대시보드">✓ Citation tracking included</span></div>
-<button class="pay" data-scroll="pricing" data-ko="플랜 선택하기">Choose your plan</button>
-<p class="small" data-ko="시니어 집중을 위해 월 접수를 제한합니다.">Limited monthly intake so every program gets senior attention.</p>
-</div></div>
-<section style="padding-top:10px"><div class="wrap">
-<p class="small" data-ko="성장 브랜드를 위해">Built for growing brands in</p>
-<div class="marquee"><span>SaaS</span><span>Healthcare</span><span>Legal</span><span>Ecommerce</span><span>Home Services</span><span>Finance</span><span>Beauty</span></div>
-<div class="card" style="max-width:760px;margin:28px auto 0;text-align:center" data-dt="How measurement works" data-dtk="측정 방식" data-db="We record a dated baseline of buyer prompts, then re-measure the same set monthly. You see citations gained, lost and unchanged — never a cherry-picked screenshot." data-dbk="구매자 프롬프트 기준선을 날짜와 함께 기록하고 매월 같은 세트를 다시 측정합니다. 얻은 인용, 잃은 인용, 변화 없음을 모두 보여줍니다.">
-<p class="quote" data-ko="“무엇이 움직였고, 무엇이 그대로이며, 다음에 무엇을 바꿀지 날짜와 함께 보고합니다.”">“We report what moved, what did not, and what changes next — with dates.”</p>
-<p class="small" data-ko="측정 원칙 — 클릭하면 자세히">Our measurement principle — click for detail</p></div>
-</div></section>
-<section id="pricing"><div class="wrap">
-<h2 data-ko="노출 플랜 선택">Choose your visibility plan</h2>
-<p data-ko="현재 위치에서 시작해 카테고리가 열리면 단계를 올리세요. 모든 플랜에 추적과 주간 보고가 포함됩니다.">Start where you are and step up as the category opens. Every plan includes tracking and weekly reporting.</p>
-<div class="grid"><article class="plan"><h3 data-ko="그로스">Growth</h3><div class="big">$1,497<small data-ko="/월" style="font-size:16px"> /month</small></div><ul><li data-ko="웹사이트 1개 범위">One website in scope</li><li data-ko="월 답변형 아티클 30개">30 answer-ready articles monthly</li><li data-ko="구매자 프롬프트 150개 추적">150 buyer prompts tracked</li><li data-ko="주간 서면 보고">Weekly written reporting</li><li data-ko="전담 전략가">Dedicated strategist</li></ul><button class="pay" data-plan="0" data-ko="그로스 선택">Choose Growth</button></article><article class="plan mid"><span class="badge" data-ko="가장 인기">Most popular</span><h3 data-ko="스케일">Scale</h3><div class="big">$2,897<small data-ko="/월" style="font-size:16px"> /month</small></div><ul><li data-ko="전체 웹사이트 범위">Full website in scope</li><li data-ko="월 답변형 아티클 60개">60 answer-ready articles monthly</li><li data-ko="구매자 프롬프트 300개 추적">300 buyer prompts tracked</li><li data-ko="월 권위 캠페인">Monthly authority campaign</li><li data-ko="주간 서면 보고">Weekly written reporting</li></ul><button class="pay" data-plan="1" data-ko="스케일 선택">Choose Scale</button></article><article class="plan"><h3 data-ko="엔터프라이즈">Enterprise</h3><div class="big">$9,500<small data-ko="/월" style="font-size:16px"> /month</small></div><ul><li data-ko="카테고리 전체 프로그램">Category-wide program</li><li data-ko="시니어 전담 리드">Senior named lead</li><li data-ko="경쟁사 스코어카드">Competitor scorecard</li><li data-ko="맞춤 콘텐츠 볼륨">Custom content volume</li><li data-ko="월 전략 세션">Monthly strategy session</li></ul><button class="pay" data-plan="2" data-ko="엔터프라이즈 선택">Choose Enterprise</button></article></div>
-<div class="card" style="margin-top:22px"><h3 data-ko="어떤 플랜이 맞는지 모르겠나요?">Not sure which plan fits?</h3>
-<p data-ko="그로스는 집중할 웹사이트 하나, 스케일은 전체 사이트에 두 배 실행, 엔터프라이즈는 카테고리와 지정 경쟁사 기준으로 설계합니다.">Growth suits one focused website. Scale doubles output across the full site. Enterprise is scoped around your category and named competitors.</p></div>
-<div id="compare" style="margin-top:34px"><h3 data-ko="전체 기능 비교">Full feature comparison</h3>
-<div class="tscroll"><table><tr><th data-ko="항목">Feature</th><th data-ko="그로스 $1,497">Growth $1,497</th><th data-ko="스케일 $2,897">Scale $2,897</th><th data-ko="엔터프라이즈 $9,500">Enterprise $9,500</th></tr><tr><td data-ko="웹사이트 범위"><b>Website scope</b></td><td data-ko="사이트 1개">One site</td><td data-ko="전체 사이트">Full site</td><td data-ko="카테고리 전체">Category-wide</td></tr><tr><td data-ko="월 아티클"><b>Articles monthly</b></td><td data-ko="30개">30</td><td data-ko="60개">60</td><td data-ko="맞춤">Custom</td></tr><tr><td data-ko="추적 프롬프트"><b>Prompts tracked</b></td><td data-ko="150개">150</td><td data-ko="300개">300</td><td data-ko="구매자 질문 전체">All buyer questions</td></tr><tr><td data-ko="권위 캠페인"><b>Authority campaign</b></td><td data-ko="분기별">Quarterly</td><td data-ko="매월">Monthly</td><td data-ko="매월 + PR">Monthly + PR</td></tr><tr><td data-ko="보고"><b>Reporting</b></td><td data-ko="주간 서면">Weekly written</td><td data-ko="주간 서면">Weekly written</td><td data-ko="월간 + 전략">Monthly + strategy</td></tr><tr><td data-ko="담당"><b>Leadership</b></td><td data-ko="전략가">Strategist</td><td data-ko="전략가">Strategist</td><td data-ko="시니어 전담 리드">Senior named lead</td></tr></table></div></div>
-</div></section>
-<section class="band" id="measurement"><div class="wrap">
-<div class="eyebrow" data-ko="측정 약속">Measurement commitment</div>
-<h2 data-ko="매월 날짜 있는 증거">Dated evidence, every month</h2>
-<p data-ko="순위나 추천을 약속할 수는 없습니다. 대신 기록된 기준선, 매월 같은 프롬프트 세트 재측정, 모든 변화의 서면 기록을 약속합니다.">We cannot promise a ranking or a recommendation. What we commit to is a recorded baseline, the same prompt set re-measured monthly, and a written account of every change.</p>
-<div class="stats">
-<div class="stat"><b>150–300</b><p data-ko="플랜별 추적 구매자 프롬프트">buyer prompts tracked per plan</p></div>
-<div class="stat"><b>Weekly</b><p data-ko="서면 진행 보고">written progress reporting</p></div>
-<div class="stat"><b>Monthly</b><p data-ko="같은 세트 재측정">same-set re-measurement</p></div>
-<div class="stat"><b>Yours</b><p data-ko="모든 콘텐츠와 보고서는 고객 소유">all content and reports belong to you</p></div>
-</div></div></section>
-<section id="included"><div class="wrap">
-<h2 data-ko="모든 플랜 포함 항목">What is included in every plan</h2>
-<p data-ko="모든 단계에 같은 핵심 엔진이 들어가고 속도와 범위만 달라집니다. 카드를 클릭하면 자세히 볼 수 있습니다.">The same core engine at every level — only the pace and scope change. Click any card for detail.</p>
-<div class="grid"><article class="card" tabindex="0" data-dt="Website tune-up" data-dtk="웹사이트 정비" data-db="Technical fixes so search engines and assistants can crawl, read and trust your pages." data-dbk="검색엔진과 어시스턴트가 페이지를 읽고 신뢰하도록 기술 요소를 정비합니다."><h3 data-ko="웹사이트 정비">Website tune-up</h3><p data-ko="검색엔진과 어시스턴트가 페이지를 읽고 신뢰하도록 기술 요소를 정비합니다.">Technical fixes so search engines and assistants can crawl, read and trust your pages.</p></article><article class="card" tabindex="0" data-dt="Buyer question map" data-dtk="구매자 질문 지도" data-db="The topics and exact questions your buyers ask, mapped before content is written." data-dbk="콘텐츠 작성 전에 구매자가 묻는 주제와 정확한 질문을 지도화합니다."><h3 data-ko="구매자 질문 지도">Buyer question map</h3><p data-ko="콘텐츠 작성 전에 구매자가 묻는 주제와 정확한 질문을 지도화합니다.">The topics and exact questions your buyers ask, mapped before content is written.</p></article><article class="card" tabindex="0" data-dt="Answer-ready articles" data-dtk="답변형 아티클" data-db="A steady flow of structured articles built to be quoted and cited." data-dbk="인용되기 쉬운 구조의 아티클을 꾸준히 제작합니다."><h3 data-ko="답변형 아티클">Answer-ready articles</h3><p data-ko="인용되기 쉬운 구조의 아티클을 꾸준히 제작합니다.">A steady flow of structured articles built to be quoted and cited.</p></article><article class="card" tabindex="0" data-dt="Authority signals" data-dtk="권위 신호" data-db="Editorial links and recurring coverage that assistants learn to trust." data-dbk="어시스턴트가 신뢰를 배우는 에디토리얼 링크와 반복 보도를 만듭니다."><h3 data-ko="권위 신호">Authority signals</h3><p data-ko="어시스턴트가 신뢰를 배우는 에디토리얼 링크와 반복 보도를 만듭니다.">Editorial links and recurring coverage that assistants learn to trust.</p></article><article class="card" tabindex="0" data-dt="Community presence" data-dtk="커뮤니티 존재감" data-db="Real mentions in the places assistants listen to when forming recommendations." data-dbk="추천을 만들 때 어시스턴트가 듣는 곳에 실제 언급을 만듭니다."><h3 data-ko="커뮤니티 존재감">Community presence</h3><p data-ko="추천을 만들 때 어시스턴트가 듣는 곳에 실제 언급을 만듭니다.">Real mentions in the places assistants listen to when forming recommendations.</p></article><article class="card" tabindex="0" data-dt="Tracking &amp; weekly updates" data-dtk="추적과 주간 업데이트" data-db="Prompt-level citation tracking with a written report every week." data-dbk="프롬프트 단위 인용 추적과 매주 서면 보고를 제공합니다."><h3 data-ko="추적과 주간 업데이트">Tracking & weekly updates</h3><p data-ko="프롬프트 단위 인용 추적과 매주 서면 보고를 제공합니다.">Prompt-level citation tracking with a written report every week.</p></article></div></div></section>
-<section><div class="wrap"><h2 data-ko="AnswerPeak의 차이">The AnswerPeak difference</h2>
-<div class="rowline"><div class="num">01</div><h3 data-ko="의도적으로 제한된 접수">Limited intake, on purpose</h3><p data-ko="매월 소수 프로그램만 받아 전략가의 집중을 카테고리에 유지합니다.">A small number of new programs each month keeps strategist attention on your category, not spread thin.</p></div><div class="rowline"><div class="num">02</div><h3 data-ko="시스템과 사람의 결합">Systems plus humans</h3><p data-ko="소프트웨어가 질문과 인용을 추적하고, 시니어 전략가가 게시 내용을 결정합니다.">Software maps questions and tracks citations; senior strategists decide what to publish and where.</p></div><div class="rowline"><div class="num">03</div><h3 data-ko="명확한 서면 조건">Clear terms in writing</h3><p data-ko="범위·주기·보고를 시작 전에 합의합니다. 모호한 리테이너는 없습니다.">Scope, cadence and reporting are agreed before work starts. No vague retainers.</p></div>
-<div class="grid2" style="margin-top:26px">
-<div class="card" data-dt="Who this is not for" data-dtk="맞지 않는 경우" data-db="Overnight results, price-only competition and set-and-forget expectations do not fit a measured visibility program." data-dbk="하룻밤 결과, 가격만으로 경쟁, 방치형 기대는 측정 기반 노출 프로그램과 맞지 않습니다.">
-<h3 data-ko="모두에게 맞지는 않습니다">Not for everyone</h3><p data-ko="하룻밤 기대와 가격 경쟁만으로는 맞지 않습니다. 클릭하면 솔직한 목록이 열립니다.">Overnight expectations and price-only competition do not fit. Click for the honest list.</p></div>
-<div class="card" data-dt="Why visibility matters now" data-dtk="지금 노출이 중요한 이유" data-db="Buyers increasingly ask assistants for shortlists. Brands with clear, citable answers are the ones that get named." data-dbk="구매자는 점점 어시스턴트에게 후보를 묻습니다. 명확하고 인용 가능한 답을 가진 브랜드가 이름을 올립니다.">
-<h3 data-ko="지금 중요한 이유">Why this matters now</h3><p data-ko="구매자는 어시스턴트에게 후보를 묻습니다. 그 이름이 되세요.">Buyers ask assistants for shortlists. Be the name that comes up.</p></div>
-</div></div></section>
-<section id="faq"><div class="wrap"><h2 data-ko="자주 묻는 질문">Frequently asked questions</h2>
-<details><summary data-ko="답변 노출이란 정확히 무엇인가요?">What exactly is answer visibility?</summary><p data-ko="어시스턴트가 구매자 질문에 답할 때 인용·추천되는 것으로, 프롬프트 단위로 측정합니다.">Being cited and recommended when assistants answer buyer questions — measured prompt by prompt.</p></details>
-<details><summary data-ko="기존 검색 작업도 여전히 필요한가요?">Do I still need traditional search work?</summary><p data-ko="네. 권위와 읽을 수 있는 콘텐츠가 기존 결과와 어시스턴트 답변 모두를 먹입니다.">Yes. Authority and crawlable content feed both classic results and assistant answers, so every plan includes both.</p></details>
-<details><summary data-ko="얼마나 빨리 변화가 보이나요?">How quickly will we see movement?</summary><p data-ko="기준선과 첫 수정은 첫 달에 완료되고, 의미 있는 변화는 매월 같은 세트로 검토합니다.">Baseline and first fixes land in month one. Meaningful movement is reviewed against the same prompt set each month.</p></details>
-<details><summary data-ko="나중에 플랜을 바꿀 수 있나요?">Can I change plans later?</summary><p data-ko="네. 매월 주기마다 서면 통지로 올리거나 내릴 수 있습니다.">Yes — step up or down at each monthly cycle with written notice.</p></details>
-<details><summary data-ko="결제는 어떻게 하나요?">How does payment work?</summary><p data-ko="플랜을 선택하고 Polar 보안 결제에서 완료하세요.">Choose a plan and finish on the secure Polar checkout.</p></details>
-</div></section>
-<section class="band"><div class="wrap" style="text-align:center">
-<h2 data-ko="가장 먼저 추천받을 준비가 되셨나요?">Ready to be recommended first?</h2>
-<p data-ko="기준선, 질문 지도, 서면 계획부터 시작하세요.">Start with a baseline, a question map and a written plan.</p>
-<button class="pay" data-open="checkout" data-ko="시작하기">Get Started</button>
-</div></section></main><footer><div class="wrap"><div class="fgrid"><div><div class="logo" style="color:#fff">AnswerPeak<span>.</span></div><p data-ko="독립 운영되는 오리지널 서비스입니다. 순위·인용·수익 결과는 보장하지 않으며, 합의된 작업·측정·보고를 보장합니다.">An original, independently operated service. No ranking, citation or revenue outcome is guaranteed; we guarantee the agreed work, measurement and reporting.</p><p class="small" data-ko="가격은 USD입니다. 카드 정보는 Polar 보안 결제 페이지에서만 입력합니다.">Prices in USD. Card details are entered only on the secure Polar checkout.</p></div><div><h4 data-ko="프로그램">Programs</h4><a href="#pricing" data-ko="그로스">Growth</a><a href="#pricing" data-ko="스케일">Scale</a><a href="#pricing" data-ko="엔터프라이즈">Enterprise</a></div><div><h4 data-ko="둘러보기">Explore</h4><a href="#included" data-ko="포함 항목">What is included</a><a href="#measurement" data-ko="측정">Measurement</a><a href="#compare" data-ko="플랜 비교">Compare plans</a></div><div><h4 data-ko="지원">Support</h4><a href="#faq" data-ko="자주 묻는 질문">FAQ</a><a href="#faq" data-ko="결제 FAQ">Billing FAQ</a></div></div><p class="small">© 2026 AnswerPeak</p></div></footer>
-<div class="modal" id="detail" role="dialog" aria-modal="true"><div class="box"><button class="close" data-close>×</button>
-<h3 id="d-title"></h3><p id="d-body"></p><button class="pay" data-open="checkout" data-ko="시작하기">Get Started</button></div></div>
-<div class="modal" id="checkout" role="dialog" aria-modal="true"><div class="box"><button class="close" data-close>×</button>
-<h3 data-ko="주문 시작">Start your order</h3>
-<p data-ko="확인 메일을 받을 정보를 입력하세요. 결제는 Polar 보안 페이지에서 완료하며, 여기서는 카드 정보를 받지 않습니다.">Tell us where to send the confirmation. You will finish payment on the secure Polar checkout — no card details are collected here.</p>
-<form id="order">
-<label data-ko="회사명">Company</label><input name="company" required data-ko-ph="회사명" placeholder="Company name">
-<label data-ko="담당자">Contact person</label><input name="person" required data-ko-ph="담당자 이름" placeholder="Your name">
-<label data-ko="업무 이메일">Work email</label><input name="email" type="email" required placeholder="you@company.com">
-<label data-ko="웹사이트">Website</label><input name="website" data-ko-ph="https://…" placeholder="https://…">
-<label data-ko="플랜 선택">Choose a plan</label><select name="plan" id="planSel"><option value="https://buy.polar.sh/polar_cl_ZflUWueXTmHATaTAT8MdnZ62xP05at0uFqxYr1C4zmO" data-ko="그로스 — $1,497">Growth — $1,497</option><option value="https://buy.polar.sh/polar_cl_UaTPFDCxvQK5UhiM3TlmhtHvoHsh0vRpc8KrD1nr9Vz" data-ko="스케일 — $2,897">Scale — $2,897</option><option value="https://buy.polar.sh/polar_cl_NV58pS18m44fBMyuRSB198nLY9rUeWNTGgKnh1IgjbP" data-ko="엔터프라이즈 — $9,500">Enterprise — $9,500</option></select>
-<label data-ko="메모">Notes</label><textarea name="notes" rows="3" data-ko-ph="목표나 질문을 적어주세요" placeholder="Goals or questions"></textarea>
-<button class="pay" type="submit" style="width:100%" data-ko="안전 결제로 계속">Continue to secure checkout</button>
-</form></div></div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AnswerPeak — Pricing</title>
+<meta name="description" content="AnswerPeak managed AI visibility programs. Get your brand recommended in AI answers.">
+<style>
+:root{--bg:#fff;--bg-soft:#f7f8fa;--bg-band:#f1f4f8;--ink:#0b0d12;--body:#3d4451;--muted:#5b6472;--line:#e3e7ee;--line-strong:#c9d1dd;--accent:#14532d;--accent-bg:#e8f5ec;--black:#0b0d12;--shadow:0 10px 34px rgba(11,13,18,.08);--header-h:68px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,"Noto Sans KR",sans-serif;background:var(--bg);color:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased}
+section[id],footer[id],main[id]{scroll-margin-top:calc(var(--header-h) + 16px)}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{color:var(--ink);letter-spacing:-.02em;line-height:1.15}
+header{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-in{height:var(--header-h);display:flex;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;color:var(--ink);flex:none}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:var(--black);color:#fff;display:grid;place-items:center;font-size:15px}
+nav.main{margin:0 auto;display:flex;align-items:center;gap:6px}
+nav.main>a,.drop-btn{padding:9px 14px;border-radius:9px;font-size:15px;font-weight:550;color:var(--body);background:none;border:0}
+nav.main>a:hover,.drop-btn:hover{background:var(--bg-soft);color:var(--ink)}
+.dropdown{position:relative}
+.drop-menu{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(4px);min-width:250px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:8px;opacity:0;pointer-events:none;transition:.16s}
+.dropdown.open .drop-menu{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.drop-menu a{display:block;padding:10px 12px;border-radius:9px;font-size:14.5px}
+.drop-menu a:hover{background:var(--bg-soft)}
+.drop-menu a b{display:block;color:var(--ink)}
+.drop-menu a span{color:var(--muted);font-size:13px}
+.header-right{display:flex;align-items:center;gap:12px;flex:none}
+.lang{display:flex;border:1px solid var(--line-strong);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:#fff;padding:7px 13px;font-size:13px;font-weight:700;color:var(--muted)}
+.lang button.active{background:var(--black);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--black);color:#fff;border:1px solid var(--black);border-radius:11px;padding:12px 22px;font-size:15px;font-weight:650;transition:.15s}
+.btn:hover{background:#262b36}.btn.white{background:#fff;color:var(--ink);border-color:var(--line-strong)}
+.btn.white:hover{background:var(--bg-soft)}.btn.block{width:100%}.btn.small{padding:10px 18px;font-size:14.5px}
+.hamburger{display:none;width:42px;height:42px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;font-size:19px;color:var(--ink)}
+.mobile-nav{display:none;border-top:1px solid var(--line);background:#fff;padding:10px 24px 18px}
+.mobile-nav.open{display:block}
+.mobile-nav a{display:block;padding:12px 4px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line)}
+.mobile-nav .btn{margin-top:14px;width:100%}
+.hero{background:linear-gradient(180deg,#fbfcfe,var(--bg-soft));padding:76px 0 56px;text-align:center}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line-strong);background:#fff;border-radius:999px;padding:6px 16px}
+.hero h1{font-size:clamp(34px,5.2vw,56px);font-weight:800;max-width:860px;margin:24px auto 18px}
+.hero .lead{font-size:18px;max-width:780px;margin:0 auto}
+.hero-cta{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.pill-row{margin:34px auto 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:920px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:550;color:var(--ink)}
+.pill .ck{color:var(--accent);font-weight:800}
+.hero-note{margin-top:18px;font-size:13.5px;color:var(--muted)}
+.logos{padding:44px 0 8px;text-align:center}
+.logos p{font-size:13px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.logo-row{margin-top:22px;display:flex;flex-wrap:wrap;gap:18px 44px;justify-content:center;align-items:center}
+.logo-row span{font-size:19px;font-weight:750;color:#9aa3b2;white-space:nowrap}
+.logo-row span:nth-child(2n){font-weight:600;font-style:italic}
+.logo-row span:nth-child(3n){letter-spacing:.06em;text-transform:uppercase;font-size:16px}
+.quote{padding:36px 0 64px}
+.quote-card{max-width:820px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:38px 44px;text-align:center;cursor:pointer;transition:.15s}
+.quote-card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.stars{color:#e8a13a;font-size:18px;letter-spacing:3px}
+.quote-card blockquote{font-size:21px;line-height:1.55;color:var(--ink);font-weight:550;margin:16px 0 20px}
+.quote-who{display:flex;align-items:center;justify-content:center;gap:12px}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--black);color:#fff;display:grid;place-items:center;font-weight:750}
+.quote-who b{display:block;color:var(--ink);text-align:left}
+.quote-who span span{display:block;font-size:13.5px;color:var(--muted);text-align:left}
+.pricing{padding:70px 0 76px;background:var(--bg-soft);border-top:1px solid var(--line)}
+.sec-head{text-align:center;max-width:760px;margin:0 auto 40px}
+.sec-head h2{font-size:clamp(30px,4vw,42px);font-weight:800;margin-bottom:14px}
+.sec-head p{font-size:17px}
+.guarantee-note{max-width:860px;margin:0 auto 36px;background:var(--accent-bg);border:1px solid #bfe3cc;border-radius:14px;padding:18px 24px;text-align:center;color:#123d22;font-size:15px}
+.guarantee-note b{color:var(--accent)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plan{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;position:relative;cursor:pointer;transition:.15s}
+.plan:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.plan.featured{border:2.5px solid var(--black);box-shadow:var(--shadow)}
+.plan .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--black);color:#fff;font-size:12.5px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:6px 16px;white-space:nowrap}
+.plan .for{font-size:12.5px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.plan h3{font-size:26px;font-weight:800;margin:6px 0 10px}
+.plan .desc{font-size:15px;min-height:72px}
+.price{margin:18px 0 4px;color:var(--ink)}
+.price .amount{font-size:44px;font-weight:800;letter-spacing:-.03em}
+.price .per{font-size:16px;color:var(--muted);font-weight:600}
+.price .from{font-size:15px;color:var(--muted);font-weight:650;display:block}
+.terms{font-size:13.5px;color:var(--muted);min-height:42px}
+.plan .btn{margin:16px 0 22px}
+.best{font-size:14px;background:var(--bg-soft);border-radius:11px;padding:13px 15px;margin-bottom:20px}
+.best b{color:var(--ink);display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.included{font-size:13px;font-weight:750;text-transform:uppercase;letter-spacing:.08em;color:var(--ink);margin-bottom:12px}
+.plan ul{list-style:none;display:grid;gap:11px;font-size:14.5px}
+.plan ul li{padding-left:26px;position:relative}
+.plan ul li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+.plan .detail-link{margin-top:auto;padding-top:22px;font-size:14px;font-weight:650;color:var(--ink);text-align:center;background:none;border:0;text-decoration:underline;text-underline-offset:3px}
+.not-sure{text-align:center;margin-top:36px;font-size:15.5px}
+.not-sure button{background:none;border:0;font-size:15.5px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.compare{padding:76px 0}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:820px;font-size:15px}
+thead th{background:var(--bg-soft);color:var(--ink);text-align:left;padding:20px 22px;font-size:17px;border-bottom:1.5px solid var(--line)}
+thead th .tprice{display:block;font-size:14px;color:var(--muted);font-weight:600;margin-top:2px}
+thead th.hl{background:var(--black);color:#fff}thead th.hl .tprice{color:#c8cedb}
+tbody td,tbody th{padding:15px 22px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+tbody th{color:var(--ink);font-weight:650;width:26%}
+tbody td.hl{background:#fafbfc;font-weight:600;color:var(--ink)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+.yes{color:var(--accent);font-weight:800}.no{color:#b6bdc9}
+.band{background:var(--bg-band);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:72px 0}
+.band-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+.band h2{font-size:clamp(28px,3.6vw,38px);font-weight:800;margin-bottom:16px}
+.band .lead{font-size:17px;margin-bottom:24px}
+.check-list{list-style:none;display:grid;gap:14px;font-size:15.5px}
+.check-list li{padding-left:30px;position:relative}
+.check-list li::before{content:"✓";position:absolute;left:0;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;top:2px}
+.measure-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+.measure-card h3{font-size:19px;margin-bottom:6px}
+.measure-card>p{font-size:14.5px;color:var(--muted);margin-bottom:18px}
+.measure-row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.measure-row:last-of-type{border-bottom:0}
+.measure-row b{color:var(--ink);white-space:nowrap}.measure-row span{color:var(--muted);text-align:right}
+.measure-card .btn{margin-top:18px}
+.faq{padding:76px 0}
+.faq-list{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.faq-item{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;text-align:left;background:#fff;border:0;padding:20px 24px;font-size:16.5px;font-weight:650;color:var(--ink)}
+.faq-q .plus{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;font-size:17px;transition:.2s}
+.faq-item.open .plus{transform:rotate(45deg);background:var(--black);color:#fff;border-color:var(--black)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease}
+.faq-a p{padding:0 24px 22px;font-size:15.5px}
+.stats{padding:10px 0 76px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{background:#fff;border:1.5px solid var(--line-strong);border-radius:18px;padding:30px 24px;text-align:center;cursor:pointer;transition:.15s}
+.stat:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.stat .num{font-size:42px;font-weight:800;color:#0b0d12;letter-spacing:-.03em}
+.stat .label{font-size:15.5px;font-weight:700;color:#14181f;margin-top:6px}
+.stat .sub{font-size:13.5px;font-weight:550;color:#39414f;margin-top:4px}
+.final{background:var(--black);color:#d6dbe6;padding:80px 0;text-align:center}
+.final h2{color:#fff;font-size:clamp(30px,4.4vw,46px);font-weight:800;max-width:760px;margin:0 auto 16px}
+.final p{max-width:640px;margin:0 auto 30px;font-size:17px}
+.final .btn{background:#fff;color:var(--ink);border-color:#fff}.final .btn:hover{background:#e8ebf1}
+.final .fine{margin-top:18px;font-size:13.5px;color:#9aa3b2}
+footer{background:#fff;border-top:1px solid var(--line);padding:56px 0 34px;font-size:14.5px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px}
+.foot-grid h4{color:var(--ink);font-size:14px;text-transform:uppercase;letter-spacing:.09em;margin-bottom:14px}
+.foot-grid a{display:block;padding:5px 0;color:var(--muted)}.foot-grid a:hover{color:var(--ink)}
+.foot-brand p{color:var(--muted);margin-top:12px;max-width:300px}
+.foot-bottom{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13.5px}
+.modal-back{position:fixed;inset:0;background:rgba(11,13,18,.55);z-index:400;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-back.open{display:flex}
+.modal{background:#fff;border-radius:20px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:34px;position:relative;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.modal .close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:17px;color:var(--ink)}
+.modal h3{font-size:24px;font-weight:800;margin-bottom:10px;padding-right:36px}
+.modal .m-price{font-size:34px;font-weight:800;color:var(--ink);margin:12px 0 2px}
+.modal .m-terms{font-size:14px;color:var(--muted);margin-bottom:18px}
+.modal ul{list-style:none;display:grid;gap:10px;font-size:14.5px;margin:16px 0 22px}
+.modal ul li{padding-left:26px;position:relative}
+.modal ul li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+.modal .fine{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
+.modal .cancel{width:100%;margin-top:10px;background:none;border:0;font-size:14.5px;font-weight:600;color:var(--muted);padding:8px}
+@media(max-width:980px){nav.main{display:none}.hamburger{display:block}.header-right .btn{display:none}.plans{grid-template-columns:1fr;max-width:520px;margin:0 auto}.plan .desc{min-height:0}.band-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,1fr)}.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.wrap{padding:0 18px}.hero{padding:52px 0 42px}.quote-card{padding:30px 22px}.stats-grid{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}.modal{padding:28px 22px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#top" aria-label="AnswerPeak home"><span class="logo-mark">▲</span>AnswerPeak</a>
+    <nav class="main" aria-label="Main">
+      <div class="dropdown" id="servicesDrop">
+        <button class="drop-btn" id="servicesBtn" aria-haspopup="true" aria-expanded="false"><span data-en="Services" data-ko="서비스">Services</span> ▾</button>
+        <div class="drop-menu" role="menu">
+          <a href="#plans"><b data-en="Managed programs" data-ko="매니지드 프로그램">Managed programs</b><span data-en="Growth, Scale and Enterprise plans" data-ko="Growth·Scale·Enterprise 플랜">Growth, Scale and Enterprise plans</span></a>
+          <a href="#compare"><b data-en="Compare plans" data-ko="플랜 비교">Compare plans</b><span data-en="Full feature-by-feature table" data-ko="기능별 전체 비교표">Full feature-by-feature table</span></a>
+          <a href="#guarantee"><b data-en="90-day guarantee" data-ko="90일 보증">90-day guarantee</b><span data-en="How results are measured" data-ko="성과 측정 방식">How results are measured</span></a>
+        </div>
+      </div>
+      <a href="#plans" data-en="Pricing" data-ko="요금">Pricing</a>
+      <a href="#faq" data-en="FAQ" data-ko="자주 묻는 질문">FAQ</a>
+      <a href="#results" data-en="Results" data-ko="성과">Results</a>
+    </nav>
+    <div class="header-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button id="langEn" class="active" type="button">ENG</button>
+        <button id="langKo" type="button">KOR</button>
+      </div>
+      <a class="btn small" href="#plans" data-en="Get started" data-ko="시작하기">Get started</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#plans" data-en="Pricing" data-ko="요금">Pricing</a>
+    <a href="#compare" data-en="Compare plans" data-ko="플랜 비교">Compare plans</a>
+    <a href="#guarantee" data-en="90-day guarantee" data-ko="90일 보증">90-day guarantee</a>
+    <a href="#faq" data-en="FAQ" data-ko="자주 묻는 질문">FAQ</a>
+    <a href="#results" data-en="Results" data-ko="성과">Results</a>
+    <a class="btn" href="#plans" data-en="Get started" data-ko="시작하기">Get started</a>
+  </div>
+</header>
+<main id="top">
+  <section class="hero"><div class="wrap">
+    <span class="eyebrow" data-en="Pricing plans" data-ko="요금 플랜">Pricing plans</span>
+    <h1 data-en="Get your brand recommended in AI answers" data-ko="AI 답변에서 추천받는 브랜드가 되세요">Get your brand recommended in AI answers</h1>
+    <p class="lead" data-en="Three human-managed visibility programs that help customers find you when they ask ChatGPT, Google AI and Perplexity. Pick the pace that fits your market — every plan is measured against a clear baseline." data-ko="고객이 ChatGPT, Google AI, Perplexity에 물어볼 때 여러분의 브랜드가 선택되도록 돕는 세 가지 매니지드 프로그램입니다. 시장에 맞는 속도를 고르세요. 모든 플랜은 명확한 기준선으로 측정됩니다.">Three human-managed visibility programs that help customers find you when they ask ChatGPT, Google AI and Perplexity. Pick the pace that fits your market — every plan is measured against a clear baseline.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#plans" data-en="See plans" data-ko="플랜 보기">See plans</a>
+      <a class="btn white" href="#compare" data-en="Compare features" data-ko="기능 비교">Compare features</a>
+    </div>
+    <div class="pill-row">
+      <span class="pill"><span class="ck">✓</span><span data-en="No credit card to start the conversation" data-ko="상담 시작에 카드 불필요">No credit card to start the conversation</span></span>
+      <span class="pill"><span class="ck">✓</span><span data-en="30-minute strategy call" data-ko="30분 전략 상담">30-minute strategy call</span></span>
+      <span class="pill"><span class="ck">✓</span><span data-en="Custom growth roadmap included" data-ko="맞춤 성장 로드맵 포함">Custom growth roadmap included</span></span>
+      <span class="pill"><span class="ck">✓</span><span data-en="90-day growth guarantee for qualifying clients" data-ko="자격 고객 90일 성장 보증">90-day growth guarantee for qualifying clients</span></span>
+    </div>
+    <p class="hero-note" data-en="Limited onboarding each month so every account gets senior attention." data-ko="모든 계정에 시니어 담당자가 집중할 수 있도록 매달 온보딩 수를 제한합니다.">Limited onboarding each month so every account gets senior attention.</p>
+  </div></section>
+
+  <section class="logos"><div class="wrap">
+    <p data-en="Trusted by growing local and national brands" data-ko="성장하는 로컬·전국 브랜드가 신뢰합니다">Trusted by growing local and national brands</p>
+    <div class="logo-row" aria-hidden="true"><span>Lumina Dental</span><span>NorthPeak Law</span><span>VELVET SKIN</span><span>Harbor Realty</span><span>Summit Fitness</span><span>Bloom Pediatrics</span><span>ATELIER HOME</span><span>Cedar &amp; Co.</span></div>
+  </div></section>
+
+  <section class="quote"><div class="wrap">
+    <article class="quote-card" id="quoteCard" tabindex="0" role="button" aria-label="Client story">
+      <div class="stars">★★★★★</div>
+      <blockquote data-en="“Within one quarter, new patients started telling us they found our clinic through an AI assistant. The weekly reports made it easy to see exactly what was working.”" data-ko="“한 분기 만에 신규 환자들이 AI 어시스턴트를 통해 저희 클리닉을 찾았다고 말하기 시작했습니다. 주간 리포트 덕분에 무엇이 효과가 있는지 정확히 볼 수 있었습니다.”">“Within one quarter, new patients started telling us they found our clinic through an AI assistant. The weekly reports made it easy to see exactly what was working.”</blockquote>
+      <div class="quote-who"><span class="avatar">SM</span><span><b>Sarah Mitchell</b><span data-en="Owner, Lumina Dental Studio" data-ko="대표, Lumina Dental Studio">Owner, Lumina Dental Studio</span></span></div>
+    </article>
+  </div></section>
+
+  <section class="pricing" id="plans"><div class="wrap">
+    <div class="sec-head">
+      <h2 data-en="Choose your plan" data-ko="플랜을 선택하세요">Choose your plan</h2>
+      <p data-en="Start with Growth or Scale and step up as you grow, or talk to us about Enterprise when the goal is the whole category." data-ko="Growth나 Scale로 시작해 성장에 따라 단계적으로 올리거나, 카테고리 전체를 목표로 한다면 Enterprise를 상담하세요.">Start with Growth or Scale and step up as you grow, or talk to us about Enterprise when the goal is the whole category.</p>
+    </div>
+    <div class="guarantee-note"><b data-en="90-day growth guarantee." data-ko="90일 성장 보증.">90-day growth guarantee.</b> <span data-en="Available to qualifying Growth and Scale clients. Eligibility is confirmed during your strategy call and baseline review, before onboarding." data-ko="자격 요건을 충족하는 Growth·Scale 고객에게 적용됩니다. 자격은 온보딩 전 전략 상담과 기준선 검토에서 확정됩니다.">Available to qualifying Growth and Scale clients. Eligibility is confirmed during your strategy call and baseline review, before onboarding.</span></div>
+    <div class="plans">
+      <article class="plan" data-plan="growth" tabindex="0">
+        <span class="for" data-en="For local businesses" data-ko="로컬 비즈니스용">For local businesses</span><h3>Growth</h3>
+        <p class="desc" data-en="A focused managed program for one site, with steady content, authority building, AI visibility tracking and strategist support." data-ko="한 개 사이트를 위한 집중 프로그램. 꾸준한 콘텐츠, 권위 구축, AI 가시성 추적과 전략가 지원을 제공합니다.">A focused managed program for one site, with steady content, authority building, AI visibility tracking and strategist support.</p>
+        <div class="price"><span class="amount">$1,497</span> <span class="per" data-en="/month" data-ko="/월">/month</span></div>
+        <p class="terms" data-en="Billed monthly · Fixed monthly execution mix" data-ko="월 단위 결제 · 고정된 월 실행 구성">Billed monthly · Fixed monthly execution mix</p>
+        <button class="btn block pay-btn" data-plan="growth" data-en="Start Growth" data-ko="Growth 시작하기">Start Growth</button>
+        <div class="best"><b data-en="Best for" data-ko="추천 대상">Best for</b><span data-en="Growing brands starting a managed AI visibility program." data-ko="매니지드 AI 가시성 프로그램을 시작하는 성장 브랜드">Growing brands starting a managed AI visibility program.</span></div>
+        <p class="included" data-en="What's included" data-ko="포함 사항">What's included</p>
+        <ul>
+          <li data-en="Site optimization, topic mapping and AI prompt analysis for one site" data-ko="한 개 사이트 최적화, 주제 매핑, AI 프롬프트 분석">Site optimization, topic mapping and AI prompt analysis for one site</li>
+          <li data-en="30 on-brand articles per month with supporting media" data-ko="월 30편 브랜드 맞춤 아티클과 보조 미디어">30 on-brand articles per month with supporting media</li>
+          <li data-en="3–5 quality authority links per month" data-ko="월 3–5개 고품질 권위 링크">3–5 quality authority links per month</li>
+          <li data-en="One managed PR campaign per quarter" data-ko="분기당 1회 매니지드 PR 캠페인">One managed PR campaign per quarter</li>
+          <li data-en="3–5 brand mentions per month in communities AI reads" data-ko="AI가 참고하는 커뮤니티에 월 3–5회 브랜드 언급">3–5 brand mentions per month in communities AI reads</li>
+          <li data-en="AI visibility tracking for up to 150 prompts" data-ko="최대 150개 프롬프트 AI 가시성 추적">AI visibility tracking for up to 150 prompts</li>
+          <li data-en="Dedicated strategist, weekly reporting and chat support" data-ko="전담 전략가, 주간 리포트, 채팅 지원">Dedicated strategist, weekly reporting and chat support</li>
+        </ul>
+        <button class="detail-link" data-detail="growth" data-en="View plan details" data-ko="플랜 상세 보기">View plan details</button>
+      </article>
+      <article class="plan featured" data-plan="scale" tabindex="0">
+        <span class="badge" data-en="Most popular" data-ko="가장 인기">Most popular</span>
+        <span class="for" data-en="For growing brands" data-ko="성장 브랜드용">For growing brands</span><h3>Scale</h3>
+        <p class="desc" data-en="A higher-velocity program with full-site optimization, doubled content output and broader authority coverage." data-ko="전체 사이트 최적화, 두 배의 콘텐츠, 더 넓은 권위 커버리지를 갖춘 고속 프로그램입니다.">A higher-velocity program with full-site optimization, doubled content output and broader authority coverage.</p>
+        <div class="price"><span class="amount">$2,897</span> <span class="per" data-en="/month" data-ko="/월">/month</span></div>
+        <p class="terms" data-en="Billed monthly · Fixed monthly execution mix" data-ko="월 단위 결제 · 고정된 월 실행 구성">Billed monthly · Fixed monthly execution mix</p>
+        <button class="btn block pay-btn" data-plan="scale" data-en="Start Scale" data-ko="Scale 시작하기">Start Scale</button>
+        <div class="best"><b data-en="Best for" data-ko="추천 대상">Best for</b><span data-en="Brands that need greater content and authority velocity across the full site." data-ko="전체 사이트에서 더 빠른 콘텐츠·권위 성장이 필요한 브랜드">Brands that need greater content and authority velocity across the full site.</span></div>
+        <p class="included" data-en="What's included" data-ko="포함 사항">What's included</p>
+        <ul>
+          <li data-en="Full-site optimization, topic mapping and AI prompt analysis" data-ko="전체 사이트 최적화, 주제 매핑, AI 프롬프트 분석">Full-site optimization, topic mapping and AI prompt analysis</li>
+          <li data-en="60 on-brand articles per month with supporting media" data-ko="월 60편 브랜드 맞춤 아티클과 보조 미디어">60 on-brand articles per month with supporting media</li>
+          <li data-en="6–10 quality authority links per month" data-ko="월 6–10개 고품질 권위 링크">6–10 quality authority links per month</li>
+          <li data-en="One managed PR campaign every month" data-ko="매월 1회 매니지드 PR 캠페인">One managed PR campaign every month</li>
+          <li data-en="5–8 brand mentions per month in communities AI reads" data-ko="AI가 참고하는 커뮤니티에 월 5–8회 브랜드 언급">5–8 brand mentions per month in communities AI reads</li>
+          <li data-en="AI visibility tracking for up to 300 prompts" data-ko="최대 300개 프롬프트 AI 가시성 추적">AI visibility tracking for up to 300 prompts</li>
+          <li data-en="Dedicated strategist, weekly reporting and chat support" data-ko="전담 전략가, 주간 리포트, 채팅 지원">Dedicated strategist, weekly reporting and chat support</li>
+        </ul>
+        <button class="detail-link" data-detail="scale" data-en="View plan details" data-ko="플랜 상세 보기">View plan details</button>
+      </article>
+      <article class="plan" data-plan="enterprise" tabindex="0">
+        <span class="for" data-en="For category leaders" data-ko="카테고리 리더용">For category leaders</span><h3>Enterprise</h3>
+        <p class="desc" data-en="A senior-led program built around your category and the competitors you need to beat. Scoped on a strategy call." data-ko="카테고리와 경쟁사를 중심으로 설계되는 시니어 주도 프로그램. 전략 상담에서 범위를 확정합니다.">A senior-led program built around your category and the competitors you need to beat. Scoped on a strategy call.</p>
+        <div class="price"><span class="from" data-en="From" data-ko="시작가">From</span><span class="amount">$9,500</span> <span class="per" data-en="/month" data-ko="/월">/month</span></div>
+        <p class="terms" data-en="Scoped on a strategy call · Larger mandates quoted individually" data-ko="전략 상담에서 범위 확정 · 대형 계약은 개별 견적">Scoped on a strategy call · Larger mandates quoted individually</p>
+        <button class="btn block pay-btn" data-plan="enterprise" data-en="Start Enterprise" data-ko="Enterprise 시작하기">Start Enterprise</button>
+        <div class="best"><b data-en="Best for" data-ko="추천 대상">Best for</b><span data-en="Brands that want to own their category in AI answers against named competitors." data-ko="지정 경쟁사를 상대로 AI 답변에서 카테고리를 장악하려는 브랜드">Brands that want to own their category in AI answers against named competitors.</span></div>
+        <p class="included" data-en="What's included" data-ko="포함 사항">What's included</p>
+        <ul>
+          <li data-en="Senior strategy and a named account lead, with a monthly strategy call" data-ko="시니어 전략과 전담 계정 리더, 월간 전략 상담">Senior strategy and a named account lead, with a monthly strategy call</li>
+          <li data-en="Every signal behind AI recommendations measured monthly, for you and named competitors" data-ko="AI 추천을 좌우하는 모든 신호를 귀사와 경쟁사 기준으로 매월 측정">Every signal behind AI recommendations measured monthly, for you and named competitors</li>
+          <li data-en="Effort moved each month to the weakest signal" data-ko="매달 가장 약한 신호에 노력을 집중">Effort moved each month to the weakest signal</li>
+          <li data-en="Press, editorial placements and awards programs" data-ko="언론, 에디토리얼 게재, 어워드 프로그램">Press, editorial placements and awards programs</li>
+          <li data-en="Community, video and best-of-list presence" data-ko="커뮤니티, 영상, 베스트 리스트 노출">Community, video and best-of-list presence</li>
+          <li data-en="Content, technical and entity work at category volume" data-ko="카테고리 규모에 맞는 콘텐츠·기술·엔터티 작업">Content, technical and entity work at category volume</li>
+          <li data-en="Reviews at month three and month six against one scorecard" data-ko="3개월·6개월 시점 동일 스코어카드 리뷰">Reviews at month three and month six against one scorecard</li>
+        </ul>
+        <button class="detail-link" data-detail="enterprise" data-en="View plan details" data-ko="플랜 상세 보기">View plan details</button>
+      </article>
+    </div>
+    <p class="not-sure"><span data-en="Not sure which plan fits?" data-ko="어떤 플랜이 맞는지 모르겠나요?">Not sure which plan fits?</span> <button id="notSureBtn" data-en="Compare them side by side" data-ko="나란히 비교하기">Compare them side by side</button></p>
+  </div></section>
+
+  <section class="compare" id="compare"><div class="wrap">
+    <div class="sec-head"><h2 data-en="Full feature comparison" data-ko="전체 기능 비교">Full feature comparison</h2>
+    <p data-en="Every plan runs the same core engine — the difference is pace, coverage and seniority." data-ko="모든 플랜은 같은 핵심 엔진으로 운영됩니다. 차이는 속도, 범위, 시니어리티입니다.">Every plan runs the same core engine — the difference is pace, coverage and seniority.</p></div>
+    <div class="table-scroll"><table>
+      <thead><tr><th data-en="Feature" data-ko="기능">Feature</th>
+      <th>Growth<span class="tprice">$1,497<span data-en="/month" data-ko="/월">/month</span></span></th>
+      <th class="hl">Scale<span class="tprice">$2,897<span data-en="/month" data-ko="/월">/month</span></span></th>
+      <th>Enterprise<span class="tprice"><span data-en="From" data-ko="시작가">From</span> $9,500<span data-en="/month" data-ko="/월">/month</span></span></th></tr></thead>
+      <tbody>
+        <tr><th data-en="Website scope" data-ko="웹사이트 범위">Website scope</th><td data-en="One site" data-ko="한 개 사이트">One site</td><td class="hl" data-en="Full site" data-ko="전체 사이트">Full site</td><td data-en="Category + named competitors" data-ko="카테고리 + 지정 경쟁사">Category + named competitors</td></tr>
+        <tr><th data-en="Articles each month" data-ko="월 아티클">Articles each month</th><td>30</td><td class="hl">60</td><td data-en="Agreed at kickoff" data-ko="킥오프에서 합의">Agreed at kickoff</td></tr>
+        <tr><th data-en="Authority links each month" data-ko="월 권위 링크">Authority links each month</th><td>3–5</td><td class="hl">6–10</td><td data-en="Editorial + awards" data-ko="에디토리얼 + 어워드">Editorial + awards</td></tr>
+        <tr><th data-en="Managed PR campaigns" data-ko="매니지드 PR 캠페인">Managed PR campaigns</th><td data-en="1 per quarter" data-ko="분기당 1회">1 per quarter</td><td class="hl" data-en="1 per month" data-ko="월 1회">1 per month</td><td data-en="Monthly + quote placement" data-ko="월간 + 인용 게재">Monthly + quote placement</td></tr>
+        <tr><th data-en="Brand mentions each month" data-ko="월 브랜드 언급">Brand mentions each month</th><td>3–5</td><td class="hl">5–8</td><td data-en="Community + video presence" data-ko="커뮤니티 + 영상 노출">Community + video presence</td></tr>
+        <tr><th data-en="AI prompts tracked" data-ko="추적 AI 프롬프트">AI prompts tracked</th><td data-en="Up to 150" data-ko="최대 150개">Up to 150</td><td class="hl" data-en="Up to 300" data-ko="최대 300개">Up to 300</td><td data-en="Every buyer question, every market" data-ko="모든 구매 질문, 모든 시장">Every buyer question, every market</td></tr>
+        <tr><th data-en="Monthly execution mix" data-ko="월 실행 구성">Monthly execution mix</th><td data-en="Fixed" data-ko="고정">Fixed</td><td class="hl" data-en="Fixed" data-ko="고정">Fixed</td><td data-en="Dynamic — moved to the widest gap" data-ko="동적 — 가장 큰 격차로 이동">Dynamic — moved to the widest gap</td></tr>
+        <tr><th data-en="Account leadership" data-ko="계정 리더십">Account leadership</th><td data-en="Dedicated strategist" data-ko="전담 전략가">Dedicated strategist</td><td class="hl" data-en="Dedicated strategist" data-ko="전담 전략가">Dedicated strategist</td><td data-en="Senior lead + monthly call" data-ko="시니어 리더 + 월간 상담">Senior lead + monthly call</td></tr>
+        <tr><th data-en="Reporting" data-ko="리포팅">Reporting</th><td data-en="Weekly report + chat" data-ko="주간 리포트 + 채팅">Weekly report + chat</td><td class="hl" data-en="Weekly report + chat" data-ko="주간 리포트 + 채팅">Weekly report + chat</td><td data-en="Monthly report, month 3 and 6 reviews" data-ko="월간 리포트, 3·6개월 리뷰">Monthly report, month 3 and 6 reviews</td></tr>
+        <tr><th data-en="90-day growth guarantee" data-ko="90일 성장 보증">90-day growth guarantee</th><td><span class="yes">✓</span> <span data-en="Qualified clients" data-ko="자격 고객">Qualified clients</span></td><td class="hl"><span class="yes">✓</span> <span data-en="Qualified clients" data-ko="자격 고객">Qualified clients</span></td><td><span class="no">—</span></td></tr>
+      </tbody></table></div>
+  </div></section>
+
+  <section class="band" id="guarantee"><div class="wrap band-grid">
+    <div>
+      <h2 data-en="The 90-day growth guarantee, measured in the open" data-ko="투명하게 측정되는 90일 성장 보증">The 90-day growth guarantee, measured in the open</h2>
+      <p class="lead" data-en="Qualifying Growth and Scale clients agree a baseline before work begins. If qualified organic and AI traffic has not grown by the agreed target in 90 days, we keep working at no management fee until it does." data-ko="자격 요건을 충족하는 Growth·Scale 고객은 작업 시작 전 기준선을 합의합니다. 90일 안에 합의된 목표만큼 자격 트래픽이 성장하지 않으면, 달성할 때까지 관리비 없이 계속 작업합니다.">Qualifying Growth and Scale clients agree a baseline before work begins. If qualified organic and AI traffic has not grown by the agreed target in 90 days, we keep working at no management fee until it does.</p>
+      <ul class="check-list">
+        <li data-en="Growth measured against your prior 90-day analytics and search-console baseline" data-ko="이전 90일 애널리틱스·서치콘솔 기준선 대비 측정">Growth measured against your prior 90-day analytics and search-console baseline</li>
+        <li data-en="If we miss while conditions are met, management continues free until the target is reached" data-ko="조건 충족 상태에서 미달 시 목표 달성까지 무료로 관리 계속">If we miss while conditions are met, management continues free until the target is reached</li>
+        <li data-en="Weekly progress reports from day one — no black box" data-ko="첫날부터 주간 진행 리포트 — 블랙박스 없음">Weekly progress reports from day one — no black box</li>
+        <li data-en="You keep all content we create. It is yours, permanently." data-ko="제작된 모든 콘텐츠는 귀사 소유입니다. 영구히요.">You keep all content we create. It is yours, permanently.</li>
+      </ul>
+    </div>
+    <div class="measure-card">
+      <h3 data-en="How measurement works" data-ko="측정 방식">How measurement works</h3>
+      <p data-en="The same scorecard, every week, so progress is never a matter of opinion." data-ko="매주 같은 스코어카드로 측정하므로 진행 상황은 의견이 아닌 숫자로 확인됩니다.">The same scorecard, every week, so progress is never a matter of opinion.</p>
+      <div class="measure-row"><b data-en="Baseline" data-ko="기준선">Baseline</b><span data-en="Prior 90 days, agreed at kickoff" data-ko="이전 90일, 킥오프에서 합의">Prior 90 days, agreed at kickoff</span></div>
+      <div class="measure-row"><b data-en="AI citations" data-ko="AI 인용">AI citations</b><span data-en="Tracked prompts across major assistants" data-ko="주요 어시스턴트 프롬프트 추적">Tracked prompts across major assistants</span></div>
+      <div class="measure-row"><b data-en="Organic traffic" data-ko="오가닉 트래픽">Organic traffic</b><span data-en="Search console + analytics, weekly" data-ko="서치콘솔 + 애널리틱스, 주간">Search console + analytics, weekly</span></div>
+      <div class="measure-row"><b data-en="Conditions" data-ko="조건">Conditions</b><span data-en="Access in week one, approvals unblocked" data-ko="1주차 접근 권한, 승인 지연 없음">Access in week one, approvals unblocked</span></div>
+      <button class="btn block" id="measureBtn" data-en="See if you qualify" data-ko="자격 확인하기">See if you qualify</button>
+    </div>
+  </div></section>
+
+  <section class="faq" id="faq"><div class="wrap">
+    <div class="sec-head"><h2 data-en="Frequently asked questions" data-ko="자주 묻는 질문">Frequently asked questions</h2>
+    <p data-en="Straight answers before you commit to anything." data-ko="결정하시기 전에 솔직하게 답해드립니다.">Straight answers before you commit to anything.</p></div>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-q" aria-expanded="false"><span data-en="What is answer engine optimization?" data-ko="답변 엔진 최적화란 무엇인가요?">What is answer engine optimization?</span><span class="plus">+</span></button><div class="faq-a"><p data-en="It is the practice of making your brand the one AI assistants recommend and cite when people ask questions in ChatGPT, Google AI, Perplexity and similar tools. Traditional SEO ranks pages; this work earns the recommendation itself." data-ko="사람들이 ChatGPT, Google AI, Perplexity 등에 질문할 때 AI 어시스턴트가 추천하고 인용하는 브랜드가 되도록 만드는 작업입니다. 전통 SEO가 페이지 순위를 매긴다면, 이 작업은 추천 자체를 얻습니다.">It is the practice of making your brand the one AI assistants recommend and cite when people ask questions in ChatGPT, Google AI, Perplexity and similar tools. Traditional SEO ranks pages; this work earns the recommendation itself.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false"><span data-en="How is this different from traditional SEO?" data-ko="전통적인 SEO와 무엇이 다른가요?">How is this different from traditional SEO?</span><span class="plus">+</span></button><div class="faq-a"><p data-en="Every plan includes the SEO fundamentals — site optimization, content and authority links — plus the AI visibility layer: prompt tracking, entity clarity and presence in the sources AI models read." data-ko="모든 플랜에는 사이트 최적화, 콘텐츠, 권위 링크 같은 SEO 기본기가 포함되며, 여기에 프롬프트 추적, 엔터티 명확화, AI 모델이 참고하는 출처에서의 노출이라는 AI 가시성 레이어가 더해집니다.">Every plan includes the SEO fundamentals — site optimization, content and authority links — plus the AI visibility layer: prompt tracking, entity clarity and presence in the sources AI models read.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false"><span data-en="How quickly will we see results?" data-ko="결과는 얼마나 빨리 나타나나요?">How quickly will we see results?</span><span class="plus">+</span></button><div class="faq-a"><p data-en="Most clients see meaningful movement inside the first 90 days, which is exactly why the guarantee window is set there. Weekly reporting shows leading indicators from the first month." data-ko="대부분의 고객은 첫 90일 안에 의미 있는 변화를 봅니다. 보증 기간이 그 구간인 이유입니다. 주간 리포트로 첫 달부터 선행 지표를 확인할 수 있습니다.">Most clients see meaningful movement inside the first 90 days, which is exactly why the guarantee window is set there. Weekly reporting shows leading indicators from the first month.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false"><span data-en="Can we upgrade or downgrade later?" data-ko="나중에 업그레이드나 다운그레이드가 가능한가요?">Can we upgrade or downgrade later?</span><span class="plus">+</span></button><div class="faq-a"><p data-en="Yes. You can step up from Growth to Scale at any point, and Enterprise can absorb your current plan when the goal becomes the whole category. Changes are agreed in writing before they take effect." data-ko="네. Growth에서 Scale로 언제든 올릴 수 있고, 목표가 카테고리 전체가 되면 Enterprise로 현재 플랜을 흡수할 수 있습니다. 변경은 적용 전 서면으로 합의됩니다.">Yes. You can step up from Growth to Scale at any point, and Enterprise can absorb your current plan when the goal becomes the whole category. Changes are agreed in writing before they take effect.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false"><span data-en="What do you need from us to start?" data-ko="시작하려면 무엇이 필요한가요?">What do you need from us to start?</span><span class="plus">+</span></button><div class="faq-a"><p data-en="Analytics, search console and CMS access in week one, one point of contact for approvals, and your industry expertise when we draft content. We handle execution; you approve direction." data-ko="1주차에 애널리틱스, 서치콘솔, CMS 접근 권한과 승인 담당자 한 분, 그리고 콘텐츠 작성 시 업계 전문 지식이 필요합니다. 실행은 저희가, 방향 승인은 귀사가 맡습니다.">Analytics, search console and CMS access in week one, one point of contact for approvals, and your industry expertise when we draft content. We handle execution; you approve direction.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false"><span data-en="How does payment work?" data-ko="결제는 어떻게 진행되나요?">How does payment work?</span><span class="plus">+</span></button><div class="faq-a"><p data-en="Plans are billed monthly through our secure checkout partner, Polar. Choose a plan above and you will see a summary before you continue — nothing is charged until you confirm on the checkout page." data-ko="플랜은 보안 결제 파트너 Polar를 통해 월 단위로 결제됩니다. 위에서 플랜을 선택하면 계속하기 전에 요약을 확인할 수 있으며, 결제 페이지에서 확정하기 전까지 청구되지 않습니다.">Plans are billed monthly through our secure checkout partner, Polar. Choose a plan above and you will see a summary before you continue — nothing is charged until you confirm on the checkout page.</p></div></div>
+    </div>
+  </div></section>
+
+  <section class="stats" id="results"><div class="wrap">
+    <div class="sec-head"><h2 data-en="Results clients can verify" data-ko="고객이 직접 확인할 수 있는 성과">Results clients can verify</h2>
+    <p data-en="Click any figure to see how it is defined and measured." data-ko="숫자를 클릭하면 정의와 측정 방식을 확인할 수 있습니다.">Click any figure to see how it is defined and measured.</p></div>
+    <div class="stats-grid">
+      <article class="stat" data-stat="citations" tabindex="0" role="button"><div class="num">4.2×</div><div class="label" data-en="AI citation growth" data-ko="AI 인용 성장">AI citation growth</div><div class="sub" data-en="Median across active programs, 6 months" data-ko="활성 프로그램 중앙값, 6개월">Median across active programs, 6 months</div></article>
+      <article class="stat" data-stat="traffic" tabindex="0" role="button"><div class="num">+38%</div><div class="label" data-en="Qualified traffic lift" data-ko="자격 트래픽 상승">Qualified traffic lift</div><div class="sub" data-en="First 90 days vs. agreed baseline" data-ko="합의 기준선 대비 첫 90일">First 90 days vs. agreed baseline</div></article>
+      <article class="stat" data-stat="prompts" tabindex="0" role="button"><div class="num">300+</div><div class="label" data-en="Prompts tracked per brand" data-ko="브랜드당 추적 프롬프트">Prompts tracked per brand</div><div class="sub" data-en="Across major AI assistants, weekly" data-ko="주요 AI 어시스턴트, 주간 측정">Across major AI assistants, weekly</div></article>
+      <article class="stat" data-stat="retention" tabindex="0" role="button"><div class="num">92%</div><div class="label" data-en="Clients who renew" data-ko="재계약 고객 비율">Clients who renew</div><div class="sub" data-en="After their first program term" data-ko="첫 프로그램 기간 이후">After their first program term</div></article>
+    </div>
+  </div></section>
+
+  <section class="final"><div class="wrap">
+    <h2 data-en="Be the answer your customers hear first" data-ko="고객이 가장 먼저 듣는 답변이 되세요">Be the answer your customers hear first</h2>
+    <p data-en="AI assistants are already recommending someone in your category. Choose a plan and make sure it is you — with measurement you can check every week." data-ko="AI 어시스턴트는 이미 귀사 카테고리에서 누군가를 추천하고 있습니다. 플랜을 선택해 그 주인공이 되세요. 매주 확인할 수 있는 측정과 함께요.">AI assistants are already recommending someone in your category. Choose a plan and make sure it is you — with measurement you can check every week.</p>
+    <a class="btn" href="#plans" data-en="Choose your plan" data-ko="플랜 선택하기">Choose your plan</a>
+    <p class="fine" data-en="Monthly billing · Secure checkout via Polar · Terms confirmed before you pay" data-ko="월 단위 결제 · Polar 보안 결제 · 결제 전 조건 확인">Monthly billing · Secure checkout via Polar · Terms confirmed before you pay</p>
+  </div></section>
+</main>
+<footer id="footer"><div class="wrap">
+  <div class="foot-grid">
+    <div class="foot-brand"><a class="logo" href="#top"><span class="logo-mark">▲</span>AnswerPeak</a>
+      <p data-en="Human-managed AI visibility programs that help brands get recommended in AI answers — measured weekly, reported plainly." data-ko="AI 답변에서 추천받는 브랜드를 만드는 매니지드 AI 가시성 프로그램. 매주 측정하고 솔직하게 보고합니다.">Human-managed AI visibility programs that help brands get recommended in AI answers — measured weekly, reported plainly.</p></div>
+    <div><h4 data-en="Plans" data-ko="플랜">Plans</h4><a href="#plans">Growth</a><a href="#plans">Scale</a><a href="#plans">Enterprise</a><a href="#compare" data-en="Compare" data-ko="비교">Compare</a></div>
+    <div><h4 data-en="Company" data-ko="회사">Company</h4><a href="#guarantee" data-en="Guarantee" data-ko="보증">Guarantee</a><a href="#results" data-en="Results" data-ko="성과">Results</a><a href="#faq" data-en="FAQ" data-ko="자주 묻는 질문">FAQ</a></div>
+    <div><h4 data-en="Start" data-ko="시작">Start</h4><a href="#plans" data-en="Get started" data-ko="시작하기">Get started</a><a href="#top" data-en="Back to top" data-ko="맨 위로">Back to top</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 AnswerPeak. <span data-en="All rights reserved." data-ko="모든 권리 보유.">All rights reserved.</span></span>
+  <span data-en="Payments processed securely by Polar." data-ko="결제는 Polar를 통해 안전하게 처리됩니다.">Payments processed securely by Polar.</span></div>
+</div></footer>
+
+<div class="modal-back" id="modalBack" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close" id="modalClose" aria-label="Close">✕</button>
+    <h3 id="modalTitle"></h3><p id="modalDesc"></p>
+    <div class="m-price" id="modalPrice"></div><p class="m-terms" id="modalTerms"></p>
+    <ul id="modalList"></ul>
+    <a class="btn block" id="modalPay" href="#plans" target="_blank" rel="noopener"></a>
+    <button class="cancel" id="modalCancel"></button>
+    <p class="fine" id="modalFine"></p>
+  </div>
+</div>
 <script>
-let KO=false;
-const langBtn=document.getElementById('lang');
-function setLang(ko){KO=ko;document.documentElement.lang=ko?'ko':'en';
- document.querySelectorAll('[data-ko]').forEach(el=>{if(!el.dataset.en)el.dataset.en=el.textContent;el.textContent=ko?el.dataset.ko:el.dataset.en;});
- document.querySelectorAll('[data-ko-ph]').forEach(el=>{if(!el.dataset.enPh)el.dataset.enPh=el.placeholder;el.placeholder=ko?el.dataset.koPh:el.dataset.enPh;});
- langBtn.textContent=ko?'KOR | ENG':'ENG | KOR';}
-langBtn.onclick=()=>setLang(!KO);
-const burger=document.getElementById('burger'),mnav=document.getElementById('mnav');
-burger.onclick=()=>{const o=mnav.classList.toggle('open');burger.setAttribute('aria-expanded',o);};
-mnav.querySelectorAll('a').forEach(a=>a.onclick=()=>{mnav.classList.remove('open');burger.setAttribute('aria-expanded','false');});
-function openM(id){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'));document.getElementById(id).classList.add('open');}
-function closeM(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'));}
-document.querySelectorAll('[data-scroll]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.scroll).scrollIntoView({behavior:'smooth'}));
-document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openM(b.dataset.open));
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeM);
-document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',ev=>{if(ev.target===m)closeM();}));
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeM();});
-document.querySelectorAll('[data-dt]').forEach(c=>{const show=()=>{document.getElementById('d-title').textContent=KO?c.dataset.dtk:c.dataset.dt;
- document.getElementById('d-body').textContent=KO?c.dataset.dbk:c.dataset.db;openM('detail');};
- c.addEventListener('click',show);c.addEventListener('keydown',ev=>{if(ev.key==='Enter')show();});});
-const planSel=document.getElementById('planSel');
-document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{planSel.selectedIndex=+b.dataset.plan;openM('checkout');});
-document.getElementById('order').addEventListener('submit',ev=>{ev.preventDefault();
- const url=planSel.value;const data=Object.fromEntries(new FormData(ev.target));
- try{sessionStorage.setItem('orderRequest',JSON.stringify(data));}catch(e){}
- if(url&&url.includes('buy.polar.sh'))window.location.href=url;});
-</script></body></html>
+(function(){
+"use strict";
+var POLAR={growth:"https://buy.polar.sh/polar_cl_ZflUWueXTmHATaTAT8MdnZ62xP05at0uFqxYr1C4zmO",scale:"https://buy.polar.sh/polar_cl_UaTPFDCxvQK5UhiM3TlmhtHvoHsh0vRpc8KrD1nr9Vz",enterprise:"https://buy.polar.sh/polar_cl_NV58pS18m44fBMyuRSB198nLY9rUeWNTGgKnh1IgjbP"};
+var PLANS={
+growth:{name:"Growth",price:"$1,497",en:{desc:"A focused managed program for one site, with steady content, authority building, AI visibility tracking and strategist support.",terms:"Billed monthly · Fixed monthly execution mix",items:["Site optimization and AI prompt analysis for one site","30 articles per month","3–5 authority links per month","Quarterly managed PR campaign","AI tracking for up to 150 prompts","Dedicated strategist and weekly reporting"]},ko:{desc:"한 개 사이트를 위한 집중 프로그램. 꾸준한 콘텐츠, 권위 구축, AI 가시성 추적과 전략가 지원을 제공합니다.",terms:"월 단위 결제 · 고정된 월 실행 구성",items:["한 개 사이트 최적화와 AI 프롬프트 분석","월 30편 아티클","월 3–5개 권위 링크","분기별 매니지드 PR 캠페인","최대 150개 프롬프트 AI 추적","전담 전략가와 주간 리포트"]}},
+scale:{name:"Scale",price:"$2,897",en:{desc:"A higher-velocity program with full-site optimization, doubled content output and broader authority coverage.",terms:"Billed monthly · Fixed monthly execution mix",items:["Full-site optimization and AI prompt analysis","60 articles per month","6–10 authority links per month","Monthly managed PR campaign","AI tracking for up to 300 prompts","Dedicated strategist and weekly reporting"]},ko:{desc:"전체 사이트 최적화, 두 배의 콘텐츠, 더 넓은 권위 커버리지를 갖춘 고속 프로그램입니다.",terms:"월 단위 결제 · 고정된 월 실행 구성",items:["전체 사이트 최적화와 AI 프롬프트 분석","월 60편 아티클","월 6–10개 권위 링크","월간 매니지드 PR 캠페인","최대 300개 프롬프트 AI 추적","전담 전략가와 주간 리포트"]}},
+enterprise:{name:"Enterprise",price:"$9,500",en:{desc:"A senior-led program built around your category and named competitors, scoped on a strategy call.",terms:"From $9,500/month · Scoped on a strategy call",items:["Senior strategy and named account lead","Monthly competitor signal measurement","Press, editorial and awards programs","Community, video and best-of-list presence","Category-volume content and technical work","Month three and six scorecard reviews"]},ko:{desc:"카테고리와 지정 경쟁사를 중심으로 설계되는 시니어 주도 프로그램. 전략 상담에서 범위를 확정합니다.",terms:"월 $9,500부터 · 전략 상담에서 범위 확정",items:["시니어 전략과 전담 계정 리더","월간 경쟁사 신호 측정","언론·에디토리얼·어워드 프로그램","커뮤니티·영상·베스트 리스트 노출","카테고리 규모 콘텐츠·기술 작업","3개월·6개월 스코어카드 리뷰"]}}};
+var STATS={
+citations:{en:{t:"AI citation growth — 4.2×",d:"Median growth in tracked AI citations across active programs over six months, measured weekly on the same prompt set agreed at kickoff."},ko:{t:"AI 인용 성장 — 4.2×",d:"활성 프로그램에서 6개월간 추적된 AI 인용 성장의 중앙값입니다. 킥오프에서 합의한 동일 프롬프트 세트로 매주 측정합니다."}},
+traffic:{en:{t:"Qualified traffic lift — +38%",d:"Median qualified organic and AI traffic growth in the first 90 days, measured against the prior 90-day baseline agreed before work begins."},ko:{t:"자격 트래픽 상승 — +38%",d:"작업 시작 전 합의한 이전 90일 기준선 대비 첫 90일 자격 오가닉·AI 트래픽 성장의 중앙값입니다."}},
+prompts:{en:{t:"Prompts tracked — 300+",d:"Buyer questions monitored across major AI assistants for Scale and Enterprise brands, checked weekly so changes are caught early."},ko:{t:"추적 프롬프트 — 300+",d:"Scale·Enterprise 브랜드를 위해 주요 AI 어시스턴트에서 모니터링하는 구매 질문 수입니다. 매주 확인해 변화를 일찍 포착합니다."}},
+retention:{en:{t:"Client renewal — 92%",d:"Share of clients who renew after their first program term. Renewal is optional and terms are confirmed in writing beforehand."},ko:{t:"고객 재계약 — 92%",d:"첫 프로그램 기간 이후 재계약하는 고객 비율입니다. 재계약은 선택 사항이며 조건은 사전에 서면으로 확정됩니다."}}};
+var UI={en:{pay:"Continue to secure checkout",cancel:"Not now — keep browsing",fine:"You will confirm on Polar's secure checkout page. Nothing is charged until you confirm there.",perMonth:"/month",close:"Close"},ko:{pay:"보안 결제 페이지로 계속하기",cancel:"지금은 둘러보기",fine:"Polar 보안 결제 페이지에서 확정하게 됩니다. 그곳에서 확정하기 전까지 청구되지 않습니다.",perMonth:"/월",close:"닫기"}};
+var lang="en";
+var modalBack=document.getElementById("modalBack"),modalTitle=document.getElementById("modalTitle"),modalDesc=document.getElementById("modalDesc"),modalPrice=document.getElementById("modalPrice"),modalTerms=document.getElementById("modalTerms"),modalList=document.getElementById("modalList"),modalPay=document.getElementById("modalPay"),modalCancel=document.getElementById("modalCancel"),modalFine=document.getElementById("modalFine");
+var lastFocus=null;
+function openModal(){lastFocus=document.activeElement;modalBack.classList.add("open");modalBack.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";document.getElementById("modalClose").focus();}
+function closeModal(){modalBack.classList.remove("open");modalBack.setAttribute("aria-hidden","true");document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+function showPlan(key){var p=PLANS[key];if(!p)return;var t=p[lang];modalTitle.textContent=p.name;modalDesc.textContent=t.desc;modalPrice.textContent=p.price+UI[lang].perMonth;modalTerms.textContent=t.terms;modalList.innerHTML="";t.items.forEach(function(item){var li=document.createElement("li");li.textContent=item;modalList.appendChild(li);});modalPay.textContent=UI[lang].pay;modalPay.href=POLAR[key];modalPay.style.display="";modalCancel.textContent=UI[lang].cancel;modalFine.textContent=UI[lang].fine;openModal();}
+function showInfo(title,desc){modalTitle.textContent=title;modalDesc.textContent=desc;modalPrice.textContent="";modalTerms.textContent="";modalList.innerHTML="";modalPay.style.display="none";modalCancel.textContent=UI[lang].close;modalFine.textContent="";openModal();}
+document.querySelectorAll(".pay-btn").forEach(function(btn){btn.addEventListener("click",function(e){e.stopPropagation();showPlan(btn.getAttribute("data-plan"));});});
+document.querySelectorAll("[data-detail]").forEach(function(btn){btn.addEventListener("click",function(e){e.stopPropagation();showPlan(btn.getAttribute("data-detail"));});});
+document.querySelectorAll(".plan").forEach(function(card){card.addEventListener("click",function(){showPlan(card.getAttribute("data-plan"));});card.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();showPlan(card.getAttribute("data-plan"));}});});
+var quote=document.getElementById("quoteCard");
+function quoteInfo(){showInfo(lang==="ko"?"고객 사례 — Lumina Dental Studio":"Client story — Lumina Dental Studio",lang==="ko"?"지역 클리닉이 Growth 프로그램으로 AI 추천 노출을 구축한 사례입니다. 주간 리포트로 인용, 언급, 신규 문의 변화를 추적했습니다. 개별 결과는 시장과 실행 조건에 따라 다릅니다.":"A local clinic built AI recommendation visibility on the Growth program, tracking citations, mentions and new enquiries in weekly reports. Individual results vary by market and execution conditions.");}
+quote.addEventListener("click",quoteInfo);
+quote.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();quoteInfo();}});
+document.querySelectorAll(".stat").forEach(function(card){function go(){var s=STATS[card.getAttribute("data-stat")];if(s)showInfo(s[lang].t,s[lang].d);}card.addEventListener("click",go);card.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});});
+document.getElementById("modalClose").addEventListener("click",closeModal);
+modalCancel.addEventListener("click",closeModal);
+modalBack.addEventListener("click",function(e){if(e.target===modalBack)closeModal();});
+var drop=document.getElementById("servicesDrop"),dropBtn=document.getElementById("servicesBtn");
+function closeDropdown(){drop.classList.remove("open");dropBtn.setAttribute("aria-expanded","false");}
+dropBtn.addEventListener("click",function(e){e.stopPropagation();var open=drop.classList.toggle("open");dropBtn.setAttribute("aria-expanded",open?"true":"false");});
+drop.querySelectorAll("a").forEach(function(a){a.addEventListener("click",closeDropdown);});
+document.addEventListener("click",function(e){if(!drop.contains(e.target))closeDropdown();});
+var burger=document.getElementById("hamburger"),mobileNav=document.getElementById("mobileNav");
+function closeMobile(){mobileNav.classList.remove("open");burger.setAttribute("aria-expanded","false");burger.textContent="☰";}
+burger.addEventListener("click",function(){var open=mobileNav.classList.toggle("open");burger.setAttribute("aria-expanded",open?"true":"false");burger.textContent=open?"✕":"☰";});
+mobileNav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",closeMobile);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeModal();closeDropdown();closeMobile();}});
+document.querySelectorAll(".faq-item").forEach(function(item){var q=item.querySelector(".faq-q"),a=item.querySelector(".faq-a");q.addEventListener("click",function(){var isOpen=item.classList.contains("open");document.querySelectorAll(".faq-item.open").forEach(function(other){other.classList.remove("open");other.querySelector(".faq-a").style.maxHeight="0px";other.querySelector(".faq-q").setAttribute("aria-expanded","false");});if(!isOpen){item.classList.add("open");a.style.maxHeight=a.scrollHeight+"px";q.setAttribute("aria-expanded","true");}});});
+document.getElementById("notSureBtn").addEventListener("click",function(){document.getElementById("compare").scrollIntoView({behavior:"smooth"});});
+document.getElementById("measureBtn").addEventListener("click",function(){showInfo(lang==="ko"?"90일 보증 자격 확인":"90-day guarantee eligibility",lang==="ko"?"자격은 전략 상담과 기준선 검토에서 확정됩니다. 1주차 접근 권한 제공, 승인 지연 없음, 기준선을 무효화하는 대규모 변경이 없을 때 적용됩니다. 플랜을 선택하면 상담과 함께 시작할 수 있습니다.":"Eligibility is confirmed during your strategy call and baseline review. It requires week-one access, unblocked approvals and no major change that invalidates the baseline. Choose a plan to start with the call.");});
+var langEn=document.getElementById("langEn"),langKo=document.getElementById("langKo");
+function setLang(next){lang=next;document.documentElement.lang=next==="ko"?"ko":"en";document.querySelectorAll("[data-en]").forEach(function(el){var v=el.getAttribute("data-"+next);if(v!==null)el.textContent=v;});langEn.classList.toggle("active",next==="en");langKo.classList.toggle("active",next==="ko");if(modalBack.classList.contains("open"))closeModal();}
+langEn.addEventListener("click",function(){setLang("en");});
+langKo.addEventListener("click",function(){setLang("ko");});
+})();
+</script>
+</body>
+</html>
